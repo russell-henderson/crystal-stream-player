@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Glassmorphism Music Player Design System */
+
+@layer base {
+  :root {
+    /* Dark cosmic background */
+    --background: 240 10% 5%;
+    --foreground: 240 5% 95%;
+
+    /* Glass card effects */
+    --glass: 240 15% 15%;
+    --glass-border: 240 20% 25%;
+    --glass-foreground: 240 5% 95%;
+
+    /* Primary purple-blue theme */
+    --primary: 260 85% 65%;
+    --primary-glow: 260 100% 75%;
+    --primary-foreground: 240 5% 95%;
+
+    /* Secondary glass tones */
+    --secondary: 240 10% 20%;
+    --secondary-foreground: 240 5% 85%;
+
+    /* Muted glass elements */
+    --muted: 240 8% 25%;
+    --muted-foreground: 240 5% 70%;
+
+    /* Accent highlights */
+    --accent: 280 80% 70%;
+    --accent-foreground: 240 5% 95%;
+
+    /* Destructive states */
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 240 5% 95%;
+
+    /* Borders and inputs with glass effect */
+    --border: 240 15% 25%;
+    --input: 240 10% 15%;
+    --ring: 260 85% 65%;
+
+    /* Glass radius for smooth edges */
+    --radius: 1rem;
+
+    /* Music player specific colors */
+    --player-glass: 240 15% 10%;
+    --player-controls: 260 85% 65%;
+    --volume-track: 240 20% 30%;
+    --progress-track: 240 20% 30%;
+
+    /* Animated background gradients */
+    --gradient-orb-1: 260 85% 65%;
+    --gradient-orb-2: 280 80% 70%;
+    --gradient-orb-3: 300 75% 75%;
+    --gradient-background: linear-gradient(135deg, hsl(240 20% 8%) 0%, hsl(260 25% 5%) 50%, hsl(280 20% 8%) 100%);
+
+    /* Glass effects */
+    --glass-blur: blur(16px);
+    --glass-opacity: 0.15;
+    --glass-border-opacity: 0.2;
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Enhanced dark mode for better glass effects */
+    --background: 240 10% 3%;
+    --glass: 240 15% 12%;
+    --glass-border: 240 20% 22%;
+  }
+}
+
+/* Glassmorphism Components */
+@layer components {
+  /* Glass card base */
+  .glass-card {
+    @apply backdrop-blur-md border border-white/10 bg-white/5 shadow-xl;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  }
+
+  /* Enhanced glass for player */
+  .glass-player {
+    @apply backdrop-blur-xl border border-white/20 bg-white/10 shadow-2xl;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  }
+
+  /* Floating orb animations */
+  .orb-1 {
+    @apply absolute rounded-full opacity-30;
+    background: radial-gradient(circle, hsl(var(--gradient-orb-1)) 0%, transparent 70%);
+    animation: float-1 20s ease-in-out infinite;
+  }
+  
+  .orb-2 {
+    @apply absolute rounded-full opacity-25;
+    background: radial-gradient(circle, hsl(var(--gradient-orb-2)) 0%, transparent 70%);
+    animation: float-2 25s ease-in-out infinite;
+  }
+  
+  .orb-3 {
+    @apply absolute rounded-full opacity-20;
+    background: radial-gradient(circle, hsl(var(--gradient-orb-3)) 0%, transparent 70%);
+    animation: float-3 30s ease-in-out infinite;
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.3), 0 0 40px hsl(var(--accent) / 0.1);
+  }
+}
+
+/* Keyframe animations */
+@keyframes float-1 {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(30px, -30px) rotate(120deg); }
+  66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+@keyframes float-2 {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(-40px, -20px) rotate(120deg); }
+  66% { transform: translate(20px, -40px) rotate(240deg); }
+}
+
+@keyframes float-3 {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  33% { transform: translate(20px, 30px) rotate(120deg); }
+  66% { transform: translate(-30px, -10px) rotate(240deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 60px hsl(var(--primary) / 0.3); }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    background: var(--gradient-background);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Scrollbar styling for glass effect */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full;
+    backdrop-filter: blur(10px);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/30;
+  }
+}
